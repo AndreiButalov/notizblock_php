@@ -1,3 +1,4 @@
+
 @import "tailwindcss";
 
 /* ================================
@@ -9,6 +10,8 @@
 }
 
 html {
+  margin: 0;
+  padding: 0;
   scroll-behavior: smooth;
 }
 
@@ -33,6 +36,73 @@ body {
     radial-gradient(ellipse at 15% 10%, rgba(245, 158, 11, 0.08), transparent 35%),
     radial-gradient(ellipse at 85% 85%, rgba(56, 189, 248, 0.08), transparent 35%),
     #0c2642;
+}
+
+/* ================================
+   Notes Viewport
+================================ */
+
+/* Ab 801px: KEIN Scrollbalken */
+
+@media (min-height: 801px) {
+  html:has(.notes-page),
+  body:has(.notes-page) {
+    height: 100% !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+
+  body:has(.notes-page) #app {
+    height: 100% !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .notes-page {
+    height: 100vh !important;
+    min-height: 0 !important;
+    max-height: 100vh !important;
+    overflow: hidden !important;
+  }
+
+  .notes-page > main {
+    height: 100% !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+}
+
+/* Bis einschließlich 800px: gesamte Seite scrollbar */
+
+@media (max-height: 800px) {
+  html:has(.notes-page),
+  body:has(.notes-page) {
+    height: auto !important;
+    min-height: 100% !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
+
+  body:has(.notes-page) #app {
+    height: auto !important;
+    min-height: 100vh !important;
+    overflow: visible !important;
+  }
+
+  .notes-page {
+    height: auto !important;
+    min-height: 100vh !important;
+    max-height: none !important;
+    overflow: visible !important;
+    align-items: flex-start !important;
+  }
+
+  .notes-page > main {
+    height: auto !important;
+    min-height: calc(100vh - 168px) !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
 }
 
 /* ================================
@@ -99,6 +169,8 @@ body {
 ================================ */
 
 .note-card {
+  height: 180px;
+  min-height: 180px;
   animation: noteAppear 0.6s ease both;
   transform-origin: center bottom;
 }
@@ -209,8 +281,6 @@ body {
   }
 }
 
-
-
 /* ================================
    Add Note Page
 ================================ */
@@ -238,8 +308,6 @@ body {
   }
 }
 
-/* Form animations */
-
 .add-form-group {
   animation: addFormAppear 0.6s ease both;
 }
@@ -260,13 +328,9 @@ body {
   }
 }
 
-/* Input focus */
-
 .add-input:focus {
   box-shadow: 0 0 0 4px rgba(252, 211, 77, 0.15);
 }
-
-/* Message animation */
 
 .message-enter-active,
 .message-leave-active {
@@ -278,8 +342,6 @@ body {
   opacity: 0;
   transform: translateY(-8px);
 }
-
-/* Button spinner */
 
 .button-spinner {
   width: 16px;
@@ -296,8 +358,6 @@ body {
   }
 }
 
-/* Buttons */
-
 .add-save-button,
 .add-cancel-button {
   cursor: pointer;
@@ -308,8 +368,6 @@ body {
 .add-cancel-button:active {
   transform: scale(0.97);
 }
-
-/* Reduced motion */
 
 @media (prefers-reduced-motion: reduce) {
   .add-card,
@@ -323,7 +381,6 @@ body {
     transition: none;
   }
 }
-
 
 /* ================================
    Legal Notice Page
@@ -351,8 +408,6 @@ body {
     transform: translateY(0) scale(1);
   }
 }
-
-/* Content sections */
 
 .legal-section {
   margin-bottom: 2rem;
@@ -391,8 +446,6 @@ body {
   }
 }
 
-/* Legal cards hover */
-
 .legal-section > div:last-child {
   transition:
     transform 0.3s ease,
@@ -405,8 +458,6 @@ body {
   border-color: rgba(245, 158, 11, 0.35);
   box-shadow: 0 12px 25px rgba(15, 23, 42, 0.06);
 }
-
-/* Legal content scrollbar */
 
 .legal-content {
   scrollbar-width: thin;
@@ -425,8 +476,6 @@ body {
   background: rgba(217, 153, 43, 0.5);
   border-radius: 10px;
 }
-
-/* Reduced motion */
 
 @media (prefers-reduced-motion: reduce) {
   .legal-card,
@@ -486,8 +535,6 @@ body {
   }
 }
 
-/* Error transition */
-
 .fade-enter-active,
 .fade-leave-active {
   transition: all 0.25s ease;
@@ -499,13 +546,9 @@ body {
   transform: translateY(-5px);
 }
 
-/* Input focus */
-
 .form-input:focus {
   box-shadow: 0 0 0 4px rgba(252, 211, 77, 0.15);
 }
-
-/* Buttons */
 
 .save-button,
 .cancel-button {
@@ -518,20 +561,27 @@ body {
   transform: scale(0.97);
 }
 
+/* ================================
+   Notes Grid
+================================ */
+
 .notes-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-auto-rows: 180px;
   gap: 12px;
-  height: 372px;
-  max-height: 100%;
-  flex-shrink: 0;
-  overflow-y: auto;
-  overflow-x: hidden;
-  padding-right: 8px;
+  width: 100%;
+  min-width: 0;
+  overflow: visible;
+}
+
+.note-card {
+  height: 180px;
+  min-height: 180px;
 }
 
 /* Tablet */
+
 @media (max-width: 1024px) {
   .notes-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -539,6 +589,7 @@ body {
 }
 
 /* Smartphone */
+
 @media (max-width: 640px) {
   .notes-grid {
     grid-template-columns: 1fr;
