@@ -131,66 +131,68 @@
           </span>
         </div>
 
-        <TransitionGroup
-          name="note"
-          tag="div"
-          class="grid min-h-0 flex-1 grid-cols-1 gap-3 overflow-hidden sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-          style="grid-auto-rows: minmax(0, 1fr)"
+        
+      <TransitionGroup
+        name="note"
+        tag="div"
+        class="grid min-h-0 flex-1 grid-cols-1 content-start gap-3 overflow-y-auto pr-2 sm:grid-cols-2 lg:grid-cols-3"
+        style="grid-auto-rows: minmax(180px, 1fr)"
+      >
+        <article
+          v-for="(note, index) in notes"
+          :key="note.id"
+          class="note-card group relative flex min-h-[180px] flex-col overflow-hidden rounded-xl border border-white/10 bg-[#fffaf0] p-3 shadow-lg shadow-black/10 transition-all duration-300 hover:-translate-y-1 hover:border-amber-300/60 hover:shadow-xl hover:shadow-black/25"
+          :style="{ animationDelay: `${index * 80}ms` }"
         >
-          <article
-            v-for="(note, index) in notes"
-            :key="note.id"
-            class="note-card group relative flex min-h-0 flex-col overflow-hidden rounded-xl border border-white/10 bg-[#fffaf0] p-3 shadow-lg shadow-black/10 transition-all duration-300 hover:-translate-y-1 hover:border-amber-300/60 hover:shadow-xl hover:shadow-black/25"
-            :style="{ animationDelay: `${index * 80}ms` }"
-          >
 
-            <!-- Decorative top line -->
-            <div class="absolute left-0 top-0 h-1 w-full bg-gradient-to-r from-amber-300 via-orange-300 to-amber-400"></div>
+          <!-- Decorative top line -->
+          <div class="absolute left-0 top-0 h-1 w-full bg-gradient-to-r from-amber-300 via-orange-300 to-amber-400"></div>
 
-            <!-- Card Header -->
-            <div class="mb-2 flex shrink-0 items-start justify-between gap-2">
-              <h3 class="min-w-0 flex-1 truncate text-base font-bold text-slate-800 transition-colors group-hover:text-amber-700">
-                {{ note.title || 'Ohne Titel' }}
-              </h3>
+          <!-- Card Header -->
+          <div class="mb-2 flex shrink-0 items-start justify-between gap-2">
+            <h3 class="min-w-0 flex-1 truncate text-base font-bold text-slate-800 transition-colors group-hover:text-amber-700">
+              {{ note.title || 'Ohne Titel' }}
+            </h3>
 
-              <span class="shrink-0 rounded-md bg-amber-100 px-2 py-1 text-[10px] font-medium text-amber-700">
-                #{{ note.id }}
-              </span>
-            </div>
+            <span class="shrink-0 rounded-md bg-amber-100 px-2 py-1 text-[10px] font-medium text-amber-700">
+              #{{ note.id }}
+            </span>
+          </div>
 
-            <!-- Content -->
-            <div class="mb-2 min-h-0 flex-1 overflow-hidden whitespace-pre-wrap break-words text-xs leading-5 text-slate-600">
-              {{ note.content }}
-            </div>
+          <!-- Content -->
+          <div class="mb-2 min-h-0 flex-1 overflow-hidden whitespace-pre-wrap break-words text-xs leading-5 text-slate-600">
+            {{ note.content }}
+          </div>
 
-            <!-- Date -->
-            <div class="mb-2 flex shrink-0 items-center gap-2 border-t border-slate-200 pt-2 text-[10px] text-slate-400">
-              <span>◷</span>
-              {{ formatDate(note.createdAt) }}
-            </div>
+          <!-- Date -->
+          <div class="mb-2 flex shrink-0 items-center gap-2 border-t border-slate-200 pt-2 text-[10px] text-slate-400">
+            <span>◷</span>
+            {{ formatDate(note.createdAt) }}
+          </div>
 
-            <!-- Actions -->
-            <div class="flex shrink-0 gap-2">
-              <router-link
-                :to="`/editNotizen/${note.id}`"
-                class="flex flex-1 items-center justify-center gap-2 rounded-lg bg-slate-800 px-2 py-2 text-xs font-semibold text-white transition-all duration-200 hover:bg-slate-700 active:scale-95"
-              >
-                <span>✎</span>
-                Bearbeiten
-              </router-link>
+          <!-- Actions -->
+          <div class="flex shrink-0 gap-2">
+            <router-link
+              :to="`/editNotizen/${note.id}`"
+              class="flex flex-1 items-center justify-center gap-2 rounded-lg bg-slate-800 px-2 py-2 text-xs font-semibold text-white transition-all duration-200 hover:bg-slate-700 active:scale-95"
+            >
+              <span>✎</span>
+              Bearbeiten
+            </router-link>
 
-              <button
-                @click="deleteNote(note.id)"
-                :disabled="deletingId === note.id"
-                class="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-500 transition-all duration-200 hover:border-red-300 hover:bg-red-100 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
-                title="Notiz löschen"
-              >
-                {{ deletingId === note.id ? '...' : '✕' }}
-              </button>
-            </div>
+            <button
+              @click="deleteNote(note.id)"
+              :disabled="deletingId === note.id"
+              class="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-500 transition-all duration-200 hover:border-red-300 hover:bg-red-100 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+              title="Notiz löschen"
+            >
+              {{ deletingId === note.id ? '...' : '✕' }}
+            </button>
+          </div>
 
-          </article>
-        </TransitionGroup>
+        </article>
+      </TransitionGroup>
+
 
       </section>
 
