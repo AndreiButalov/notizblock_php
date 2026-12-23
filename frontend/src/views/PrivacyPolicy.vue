@@ -1,30 +1,30 @@
 
 <template>
-  <div class="privacy-page relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-10 sm:px-6">
+  <div class="privacy-page relative flex h-screen items-center justify-center overflow-hidden px-4 pt-[84px] pb-[84px] sm:px-6">
 
     <!-- Background decorations -->
     <div class="pointer-events-none absolute -left-40 -top-40 h-96 w-96 rounded-full bg-amber-300/10 blur-3xl"></div>
     <div class="pointer-events-none absolute -bottom-40 -right-40 h-96 w-96 rounded-full bg-sky-400/10 blur-3xl"></div>
 
     <!-- Main Card -->
-    <main class="privacy-card relative flex h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#fffaf0] shadow-2xl shadow-black/30">
+    <main class="privacy-card relative flex h-full w-full max-w-6xl flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#fffaf0] shadow-2xl shadow-black/30">
 
       <!-- Decorative line -->
       <div class="h-1.5 w-full shrink-0 bg-gradient-to-r from-amber-300 via-orange-300 to-amber-400"></div>
 
       <!-- Header -->
-      <header class="shrink-0 border-b border-amber-100 px-6 py-7 sm:px-10">
+      <header class="shrink-0 border-b border-amber-100 px-6 py-5 sm:px-10">
 
-        <div class="mb-5 flex items-center justify-between">
+        <div class="mb-4 flex items-center justify-between">
           <router-link
             to="/notizen"
-            class="inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition-colors hover:text-amber-700"
+            class="inline-flex items-center gap-2 text-sm font-medium text-black transition-colors hover:text-amber-700"
           >
             <span class="transition-transform duration-300 hover:-translate-x-1">←</span>
             Zurück zu meinen Notizen
           </router-link>
 
-          <span class="rounded-full border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-700">
+          <span class="rounded-full border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-semibold text-black">
             Datenschutz
           </span>
         </div>
@@ -48,10 +48,10 @@
           </div>
 
           <div>
-            <h1 class="text-2xl font-bold tracking-tight text-slate-800 sm:text-3xl">
+            <h1 class="text-2xl font-bold tracking-tight text-black sm:text-3xl">
               Privacy Policy
             </h1>
-            <p class="mt-1 text-sm text-slate-500">
+            <p class="mt-1 text-sm text-black">
               Informationen zum Schutz deiner persönlichen Daten
             </p>
           </div>
@@ -60,44 +60,53 @@
       </header>
 
       <!-- Scrollable Content -->
-      <div class="privacy-scroll min-h-0 flex-1 overflow-y-auto px-6 py-7 sm:px-10 sm:py-9">
+      <div class="privacy-scroll min-h-0 flex-1 overflow-y-auto px-6 py-5 sm:px-10 sm:py-7">
 
-        <div class="privacy-content mx-auto max-w-4xl">
+        <div class="privacy-content mx-auto max-w-4xl text-black">
 
           <!-- Date -->
-          <div class="mb-8 inline-flex items-center gap-2 rounded-lg bg-amber-50 px-4 py-2 text-sm text-amber-800">
+          <div class="mb-8 inline-flex items-center gap-2 rounded-lg bg-amber-50 px-4 py-2 text-sm text-black">
             <span>📅</span>
             <span>Stand: 25. Juli 2026</span>
           </div>
 
           <!-- Table of contents -->
-          <nav class="privacy-index mb-12 rounded-2xl border border-amber-100 bg-white/70 p-5 sm:p-7">
+          <nav class="privacy-index mb-12 rounded-2xl border border-amber-100 bg-white/70 p-5 text-black sm:p-7">
             <div class="mb-5 flex items-center gap-3">
               <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-100 text-amber-700">
                 ☰
               </div>
-              <h2 class="text-xl font-bold text-slate-800">
+              <h2 class="text-xl font-bold text-black">
                 Inhaltsübersicht
               </h2>
             </div>
 
             <ul class="grid gap-2 sm:grid-cols-2">
-              <li><a class="index-link" href="#m3">Verantwortlicher</a></li>
-              <li><a class="index-link" href="#mOverview">Übersicht der Verarbeitungen</a></li>
-              <li><a class="index-link" href="#m2427">Maßgebliche Rechtsgrundlagen</a></li>
-              <li><a class="index-link" href="#m27">Sicherheitsmaßnahmen</a></li>
-              <li><a class="index-link" href="#m25">Übermittlung von personenbezogenen Daten</a></li>
-              <li><a class="index-link" href="#m24">Internationale Datentransfers</a></li>
-              <li><a class="index-link" href="#m12">Allgemeine Informationen zur Datenspeicherung und Löschung</a></li>
-              <li><a class="index-link" href="#m10">Rechte der betroffenen Personen</a></li>
-              <li><a class="index-link" href="#m225">Bereitstellung des Onlineangebots und Webhosting</a></li>
-              <li><a class="index-link" href="#m134">Einsatz von Cookies</a></li>
-              <li><a class="index-link" href="#m182">Kontakt- und Anfrageverwaltung</a></li>
+              <li><a class="index-link text-black" href="#m3">Verantwortlicher</a></li>
+              <li><a class="index-link text-black" href="#mOverview">Übersicht der Verarbeitungen</a></li>
+              <li><a class="index-link text-black" href="#m2427">Maßgebliche Rechtsgrundlagen</a></li>
+              <li><a class="index-link text-black" href="#m27">Sicherheitsmaßnahmen</a></li>
+              <li><a class="index-link text-black" href="#m25">Übermittlung von personenbezogenen Daten</a></li>
+              <li><a class="index-link text-black" href="#m24">Internationale Datentransfers</a></li>
+              <li><a class="index-link text-black" href="#m12">Allgemeine Informationen zur Datenspeicherung und Löschung</a></li>
+              <li><a class="index-link text-black" href="#m10">Rechte der betroffenen Personen</a></li>
+              <li><a class="index-link text-black" href="#m225">Bereitstellung des Onlineangebots und Webhosting</a></li>
+              <li><a class="index-link text-black" href="#m134">Einsatz von Cookies</a></li>
+              <li><a class="index-link text-black" href="#m182">Kontakt- und Anfrageverwaltung</a></li>
             </ul>
           </nav>
 
           <!-- Original privacy policy content -->
-          <div class="privacy-article prose prose-lg max-w-none">
+          <div class="privacy-article prose prose-lg max-w-none
+            !text-black
+            prose-headings:!text-black
+            prose-p:!text-black
+            prose-li:!text-black
+            prose-strong:!text-black
+            prose-a:!text-black
+            prose-blockquote:!text-black
+            prose-ul:!text-black
+            prose-ol:!text-black">
 
             <h2 id="m3">Verantwortlicher</h2>
             <p>Vorname, Name / Firma<br />Straße, Hausnr.<br />PLZ, Ort, Land</p>
@@ -486,7 +495,7 @@
       </div>
 
       <!-- Footer -->
-      <footer class="shrink-0 border-t border-amber-100 bg-white/50 px-6 py-3 text-center text-xs text-slate-400">
+      <footer class="shrink-0 border-t border-amber-100 bg-white/50 px-6 py-3 text-center text-xs text-black">
         Notizblock <span class="mx-1 text-amber-500">•</span> Privacy Policy
       </footer>
 
